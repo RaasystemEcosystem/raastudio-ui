@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Music Studio – Raastudio</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+
+<style>
+:root {
+  --raas-black: #0d0d0d;
+  --raas-dark: #1a1a1a;
+  --raas-gold: #FFD700;
+}
+
+/* General */
+body { font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background:#121212; color:white; margin:0; display:flex; }
+header { width:100%; padding:20px 40px; display:flex; justify-content:center; align-items:center; border-bottom:1px solid #333; position:fixed; top:0; z-index:1000; background:var(--raas-black); }
+.logo { font-size:1.8rem; font-weight:bold; color:var(--raas-gold); position:absolute; left:40px; }
+nav { display:flex; gap:20px; }
+nav a { text-decoration:none; font-weight:500; color:white; padding:6px 12px; border-radius:6px; }
+nav a.active { color:black; background:var(--raas-gold); }
+
+/* Sidebar */
+.sidebar { width:250px; background:#111; position:fixed; top:0; left:0; height:100%; padding-top:80px; display:flex; flex-direction:column; }
+.sidebar a { color:white; text-decoration:none; padding:15px 20px; display:block; border-radius:6px; margin:2px 10px; transition: all 0.3s; }
+.sidebar a:hover { background:#222; color:var(--raas-gold); }
+
+/* Main */
+main { margin-left:250px; padding-top:100px; flex:1; display:flex; overflow:hidden; gap:1rem; }
+
+/* Panels */
+.track-list { width:260px; padding:1rem; background:var(--raas-dark); border-radius:12px; overflow-y:auto; }
+.track-item { padding:0.75rem; border-radius:0.75rem; cursor:pointer; background:#1a1a1a; color:white; transition:0.2s; }
+.track-item span { font-size:0.75rem; color:#aaa; }
+.track-item:hover, .track-item.active { background:var(--raas-gold); color:black; }
+
+.center-panel { flex:1; padding:1rem; overflow-y:auto; display:flex; flex-direction:column; gap:1rem; }
+.card { background:var(--raas-dark); padding:1rem; border-radius:1rem; box-shadow:0 4px 15px rgba(0,0,0,0.3); color:white; }
+.card h3 { font-weight:700; color:var(--raas-gold); margin-bottom:0.5rem; }
+.card p { color:white; font-weight:500; }
+.studio-btn { padding:0.5rem 1rem; border-radius:0.75rem; background:#222; color:white; font-weight:600; transition:0.2s; }
+.studio-btn.gold { background:var(--raas-gold); color:black; }
+.studio-btn:hover { transform:translateY(-2px); }
+
+/* Textarea */
+textarea { background:#111; color:white; border:1px solid #333; border-radius:0.75rem; padding:0.75rem; width:100%; resize:none; }
+
+/* AI Assistant */
+.ai-panel { width:280px; padding:1rem; background:var(--raas-dark); border-radius:12px; overflow-y:auto; display:flex; flex-direction:column; gap:1rem; }
+.ai-card { background:#222; padding:0.75rem; border-radius:0.75rem; font-size:0.9rem; }
+.ai-card strong { color:var(--raas-gold); }
+</style>
+</head>
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+  <a href="index.html">Dashboard</a>
+  <a href="https://raasystem-site.s3.us-west-2.amazonaws.com/raaswallet.html" class="raaswallet-link" target="_blank">Raaswallet</a>
+  <a href="settings.html">Settings</a>
+</div>
+
+<!-- Topbar -->
+<header>
+  <div class="logo">Raastudio</div>
+  <nav>
+    <a href="music-studio.html" class="nav-item active">Music Studio</a>
+    <a href="film-studio.html" class="nav-item">Film Studio</a>
+    <a href="marketplace.html" class="nav-item">Marketplace</a>
+    <a href="analytics.html" class="nav-item">Analytics</a>
+  </nav>
+</header>
+
+<!-- Main Content -->
+<main>
+  <!-- Tracks List -->
+  <aside class="track-list" data-aos="fade-right">
+    <h2 class="font-semibold mb-4">Your Tracks</h2>
+    <div class="space-y-3">
+      <div class="track-item active">🔥 Song A<br><span>Trending</span></div>
+      <div class="track-item">Song B<br><span>Draft</span></div>
+      <div class="track-item">Song C<br><span>Released</span></div>
+      <div class="track-item">Afrobeats Demo<br><span>AI Generated</span></div>
+    </div>
+    <button class="mt-6 w-full py-2 rounded-lg font-semibold bg-blue-800 text-white">+ New Track</button>
+  </aside>
+
+  <!-- Center Studio Panel -->
+  <section class="center-panel" data-aos="fade-up">
+    <h1 class="text-2xl font-bold">Song A</h1>
+    <div class="card h-40 flex items-center justify-center">🎵 Waveform / Timeline (Audio Visualization)</div>
+    <div class="flex gap-4">
+      <button class="studio-btn">▶ Play</button>
+      <button class="studio-btn">⏺ Record</button>
+      <button class="studio-btn">🤖 AI Enhance</button>
+      <button class="studio-btn gold">🚀 Release</button>
+    </div>
+    <div class="card">
+      <h2 class="font-semibold mb-2">Lyrics Editor</h2>
+      <textarea rows="6">Baby girl, feel the rhythm tonight
+We dancing under Lagos lights...</textarea>
+    </div>
+  </section>
+
+  <!-- AI Assistant Panel -->
+  <aside class="ai-panel" data-aos="fade-left">
+    <h2 class="font-semibold mb-3">AI Assistant</h2>
+    <div class="ai-card">🎯 <strong>Hook Optimization</strong><p>Improve retention by 12%</p></div>
+    <div class="ai-card">📈 <strong>Revenue Prediction</strong><p>$3,200 in 30 days</p></div>
+    <div class="ai-card">🌍 <strong>Prime Readiness</strong><p>High Afrobeats fit</p></div>
+    <div class="ai-card">🤝 <strong>Collaboration</strong><p>Artist X recommended</p></div>
+  </aside>
+</main>
+
+<script>
+AOS.init({ duration:800, easing:'ease-in-out', once:true, offset:100 });
+</script>
+
+</body>
+</html>

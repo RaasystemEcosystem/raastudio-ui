@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Film Studio – Raastudio</title>
+
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+
+<style>
+:root {
+  --film-bg: #0a1220;          /* Deep cinematic blue */
+  --film-dark: #0f1b33;        /* Panels / sidebar */
+  --film-card: #162447;        /* Cards */
+  --film-card-soft: #1b2d5a;   /* Hover / depth */
+  --raas-gold: #FFD700;
+}
+
+/* Base */
+body {
+  font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--film-bg);
+  color:#fff;
+  margin:0;
+  display:flex;
+}
+
+/* Topbar */
+header {
+  width:100%;
+  padding:20px 40px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  border-bottom:1px solid #1f2f55;
+  position:fixed;
+  top:0;
+  z-index:1000;
+  background:#0b1426;
+}
+
+.logo {
+  font-size:1.8rem;
+  font-weight:bold;
+  color:var(--raas-gold);
+  position:absolute;
+  left:40px;
+}
+
+nav { display:flex; gap:20px; }
+nav a {
+  color:white;
+  text-decoration:none;
+  font-weight:500;
+  padding:6px 12px;
+  border-radius:6px;
+}
+nav a.active {
+  color:#000;
+  background:var(--raas-gold);
+}
+
+/* Sidebar */
+.sidebar {
+  width:250px;
+  background: var(--film-dark);
+  position:fixed;
+  top:0;
+  left:0;
+  height:100%;
+  padding-top:120px;
+  display:flex;
+  flex-direction:column;
+}
+.sidebar a {
+  color:#fff;
+  text-decoration:none;
+  padding:15px 20px;
+  display:block;
+  border-radius:6px;
+  margin:2px 10px;
+  transition:0.3s;
+}
+.sidebar a:hover {
+  background:#1b2d5a;
+  color:var(--raas-gold);
+}
+
+/* Main */
+main {
+  margin-left:250px;
+  padding:120px 40px 40px 40px;
+  flex:1;
+  display:flex;
+}
+
+/* Cards */
+.card {
+  background: var(--film-card);
+  border-radius:16px;
+  padding:20px;
+  color:#fff;
+  box-shadow:0 6px 20px rgba(0,0,0,0.35);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow:0 12px 30px rgba(0,0,0,0.5);
+  background: var(--film-card-soft);
+}
+.card h3 {
+  color:var(--raas-gold);
+  font-weight:700;
+  font-size:1.25rem;
+}
+
+/* Projects */
+.projects-list {
+  width:220px;
+  background: var(--film-dark);
+  padding:1rem;
+  border-radius:12px;
+}
+.project-item {
+  padding:0.6rem;
+  border-radius:0.6rem;
+  margin-bottom:0.5rem;
+  cursor:pointer;
+}
+.project-item.active,
+.project-item:hover {
+  background:var(--raas-gold);
+  color:#000;
+}
+
+/* Actions */
+.studio-actions button {
+  padding:0.5rem 1rem;
+  margin-right:0.5rem;
+  border-radius:0.5rem;
+  background:#1b2d5a;
+  color:#fff;
+  font-weight:600;
+}
+.studio-actions button.release {
+  background:var(--raas-gold);
+  color:#000;
+}
+
+/* Editor */
+.description-editor textarea {
+  width:100%;
+  height:120px;
+  border-radius:0.6rem;
+  padding:0.75rem;
+  background:#0f1b33;
+  color:#fff;
+  border:none;
+  resize:none;
+}
+
+/* AI Panel */
+.ai-panel {
+  width:250px;
+  background: var(--film-dark);
+  padding:1rem;
+  border-radius:12px;
+}
+.ai-card {
+  background:#1b2d5a;
+  padding:0.6rem;
+  border-radius:0.5rem;
+  margin-bottom:0.5rem;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+  <a href="index.html">Dashboard</a>
+  <a href="https://raasystem-site.s3.us-west-2.amazonaws.com/raaswallet.html" class="raaswallet-link" target="_blank">Raaswallet</a>
+  <a href="settings.html">Settings</a>
+</div>
+
+<!-- Topbar -->
+<header>
+  <div class="logo">Raastudio</div>
+  <nav>
+    <a href="music-studio.html">Music Studio</a>
+    <a href="film-studio.html" class="active">Film Studio</a>
+    <a href="marketplace.html">Marketplace</a>
+    <a href="analytics.html">Analytics</a>
+  </nav>
+</header>
+
+<!-- Main -->
+<main>
+
+  <!-- Projects -->
+  <aside class="projects-list">
+    <h2 class="font-bold mb-3">Your Projects</h2>
+    <div class="project-item active">🎬 Film A<br><span>Editing</span></div>
+    <div class="project-item">Film B<br><span>Draft</span></div>
+    <div class="project-item">Trailer C<br><span>Released</span></div>
+    <div class="project-item">Documentary D<br><span>AI Generated</span></div>
+    <button class="mt-4 w-full py-2 rounded-lg font-semibold bg-blue-700 text-white">
+      + New Project
+    </button>
+  </aside>
+
+  <!-- Studio -->
+  <div class="flex-1 ml-6">
+    <h1 class="text-2xl font-bold mb-4">Film A</h1>
+
+    <div class="card mb-4 h-40 flex items-center justify-center">
+      🎥 Video Timeline / Preview
+    </div>
+
+    <div class="studio-actions mb-4">
+      <button>▶ Play</button>
+      <button>✂ Edit</button>
+      <button>🤖 AI Enhance</button>
+      <button class="release">🚀 Publish</button>
+    </div>
+
+    <div class="card description-editor mb-4">
+      <h3>Description Editor</h3>
+      <textarea>
+Epic scene in Lagos at sunset...
+Director notes and AI suggestions here...
+      </textarea>
+    </div>
+  </div>
+
+  <!-- AI -->
+  <aside class="ai-panel ml-6">
+    <h2 class="font-bold mb-3">AI Assistant</h2>
+    <div class="ai-card">🎯 Scene Optimization: Improve pacing by 15%</div>
+    <div class="ai-card">📈 Revenue Prediction: $5,400 potential</div>
+    <div class="ai-card">🌍 Audience Fit: High engagement expected</div>
+    <div class="ai-card">🤝 Collaboration: Editor Y recommended</div>
+  </aside>
+
+</main>
+
+<script>
+AOS.init({ duration:800, easing:'ease-in-out', once:true, offset:100 });
+</script>
+
+</body>
+</html>

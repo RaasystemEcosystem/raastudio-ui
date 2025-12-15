@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Settings – Raastudio</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+
+<style>
+:root {
+  --deep-pink-bg: #330026;
+  --deep-pink-card: #550022;
+  --deep-pink-hover: #660033;
+  --gold-accent: #FFD700;
+  --dark-bg: #1a0f1f;
+}
+
+/* General */
+body { font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--deep-pink-bg); color: #fff; margin:0; display:flex; }
+
+/* Sidebar */
+.sidebar { width:250px; background: #550033; position:fixed; top:0; left:0; height:100%; padding-top:80px; display:flex; flex-direction:column; z-index: 100;}
+.sidebar a { color:#fff; text-decoration:none; padding:15px 20px; display:block; border-radius:8px; margin:4px 10px; font-weight:500; transition: all 0.3s; }
+.sidebar a:hover { background: var(--deep-pink-hover); color: var(--gold-accent); }
+.sidebar a.active { background: var(--gold-accent); color:#000; }
+
+/* Header */
+header { width:100%; padding:20px 40px; display:flex; justify-content:center; align-items:center; border-bottom:1px solid #440022; position:fixed; top:0; z-index:1000; background: #550033; }
+.logo { font-size:1.8rem; font-weight:bold; color: var(--gold-accent); position:absolute; left:40px; }
+nav { display:flex; gap:20px; }
+nav a { text-decoration:none; font-weight:500; color:#fff; padding:6px 12px; border-radius:6px; }
+nav a.active { color:#000; background: var(--gold-accent); }
+
+/* Main */
+main { margin-left:250px; padding:120px 40px 40px 60px; flex:1; display:flex; flex-direction:column; gap:1rem; background: var(--dark-bg); }
+
+/* Card Styles */
+.card { background:#330033; border-radius:16px; padding:20px; color:white; box-shadow:0 8px 20px rgba(0,0,0,0.3); transition: transform 0.3s, box-shadow 0.3s, background 0.3s; margin-bottom:1rem; }
+.card:hover { transform: translateY(-4px); box-shadow:0 12px 30px rgba(0,0,0,0.4); background: #440044; }
+.card h3 { margin-top:0; color: var(--gold-accent); font-weight:700; font-size:1.25rem; display:flex; align-items:center; gap:10px; }
+.card h3::before { content:"⚙️"; font-size:1.2rem; }
+
+/* Form Inputs & Toggles */
+input, select, textarea { width:100%; padding:0.6rem; margin-top:0.5rem; margin-bottom:1rem; border-radius:8px; border:none; background:#222; color:white; }
+button { background: var(--gold-accent); color:#000; padding:0.6rem 1.2rem; border-radius:0.5rem; font-weight:600; transition:0.2s; cursor:pointer; }
+button:hover { background:#ffdc00; }
+
+/* Toggle Switch */
+.toggle { position: relative; display: inline-block; width:50px; height:26px; }
+.toggle input { opacity:0; width:0; height:0; }
+.slider { position:absolute; cursor:pointer; top:0; left:0; right:0; bottom:0; background:#444; transition:0.4s; border-radius:34px; }
+.slider:before { position:absolute; content:""; height:20px; width:20px; left:3px; bottom:3px; background:white; transition:0.4s; border-radius:50%; }
+input:checked + .slider { background: var(--gold-accent); }
+input:checked + .slider:before { transform: translateX(24px); }
+
+</style>
+</head>
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+  <a href="index.html">Dashboard</a>
+  <a href="https://raasystem-site.s3.us-west-2.amazonaws.com/raaswallet.html" target="_blank">Raaswallet</a>
+  <a href="settings.html" class="active">Settings</a>
+</div>
+
+<!-- Header -->
+<header>
+  <div class="logo">Raastudio</div>
+  <nav>
+    <a href="music-studio.html">Music Studio</a>
+    <a href="film-studio.html">Film Studio</a>
+    <a href="marketplace.html">Marketplace</a>
+    <a href="analytics.html">Analytics</a>
+  </nav>
+</header>
+
+<main data-aos="fade-up">
+  <h1 class="text-3xl font-bold mb-6">Settings</h1>
+
+  <!-- Wallet Settings -->
+  <div class="card">
+    <h3>Wallet Connection</h3>
+    <p>Connect your Raaswallet or manage central wallet preferences.</p>
+    <button onclick="window.open('https://raasystem-site.s3.us-west-2.amazonaws.com/raaswallet.html','_blank')">Connect Raaswallet</button>
+  </div>
+
+  <!-- Notifications -->
+  <div class="card">
+    <h3>Notifications</h3>
+    <label class="flex items-center justify-between">
+      <span>Email Alerts</span>
+      <label class="toggle"><input type="checkbox"><span class="slider"></span></label>
+    </label>
+    <label class="flex items-center justify-between">
+      <span>Push Notifications</span>
+      <label class="toggle"><input type="checkbox"><span class="slider"></span></label>
+    </label>
+  </div>
+
+  <!-- Profile Settings -->
+  <div class="card">
+    <h3>Profile</h3>
+    <input type="text" placeholder="Display Name">
+    <textarea placeholder="Bio"></textarea>
+    <button>Save Profile</button>
+  </div>
+
+  <!-- Security -->
+  <div class="card">
+    <h3>Security</h3>
+    <input type="password" placeholder="New Password">
+    <button>Update Password</button>
+  </div>
+</main>
+
+<script>
+AOS.init({ duration:800, easing:'ease-in-out', once:true, offset:100 });
+</script>
+</body>
+</html>
